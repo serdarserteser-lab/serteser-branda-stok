@@ -1,0 +1,53 @@
+=== GITHUB DESKTOP - ŞU ANKİ EKRAN İÇİN TAM KILAVUZ ===
+
+Ekranda "Publish branch" yazıyor ve altta "Commit 1 file to main" mavi buton var.
+
+**Adım adım ne yap:**
+
+1. Sol tarafta "Changes" listesinde dosyalar var.
+   - Bu listedeki kutucukları (checkbox) işaretle ki tüm önemli dosyalar commit'e dahil olsun.
+   - En azından şunları işaretle:
+     - app.py
+     - Dockerfile
+     - render.yaml
+     - requirements.txt
+     - .gitignore
+     - .dockerignore (varsa)
+     - push_to_github.ps1
+     - README.md
+     - run.ps1, run.bat
+     - .streamlit klasörü
+     - data klasörü hariç (gitignore zaten koruyor)
+   - Eğer "Stage all changes" gibi bir buton görürsen ona bas.
+
+2. Altta "Description" veya commit mesajı kutusuna bir şey yaz (örnek: "Render deploy için hazır - tüm dosyalar").
+
+3. **Mavi butona bas: "Commit 1 file to main"**
+   (Dosya sayısı artacak eğer birden fazla staged ise. "Commit X files to main" olacak).
+
+   Bu buton yerel commit yapar (değişiklikleri kaydeder).
+
+4. Commit bittikten sonra:
+   - Ekran "History" veya benzerine dönebilir.
+   - **Üstte veya sağda "Publish branch" butonu aktif hale gelecek.**
+   - **"Publish branch" butonuna bas.**
+
+   Bu, branch'i (main) GitHub'a ilk kez yükler (push eder).
+
+5. Push tamamlanınca:
+   - "Push origin" veya benzeri yazılar görürsün.
+   - Tarayıcıdan https://github.com/serdarserteser-lab/serteser-branda-stok.git adresine gir, dosyaların göründüğünü kontrol et.
+
+Artık kod GitHub'da!
+
+Sonraki adım: Render.com deploy.
+- NEXT_STEPS_RENDER.txt dosyasını aç.
+- Render'da New Web Service, repo'yu seç, **disk ekle** (stok-data, /app/data, 1GB).
+- Deploy et.
+
+Link: https://serteser-branda-stok.onrender.com
+Kullanıcı: ismail
+Şifre: ismail
+
+Sorun olursa (conflict, hata vs.) buraya yaz veya ekran at.
+Bu butonlarla kodunu Render'a hazır hale getireceğiz.
