@@ -1,48 +1,46 @@
-=== GITHUB + RENDER HIZLI KILAVUZ (Şu anki hatana özel) ===
+=== GITHUB + RENDER HIZLI KILAVUZ (Şu anki ekran görüntüsüne özel) ===
 
-Hata sebebi: Git yüklü değil. Script "git is not recognized" diyor.
+Şu an:
+- Sol: PowerShell'de clone hatası (path collision – önceki kötü clone denemesi).
+- Orta: GitHub Desktop "Let's get started" ekranı, repo'yu görüyor.
+- Sağ: Notların.
 
-=== ADIM ADIM ÇÖZÜM ===
+**ŞİMDİ YAPMAN GEREKEN (en kolayı):**
 
-1. Git'i kur (eğer kurulu değilse):
-   https://git-scm.com/download/win
-   - "64-bit Git for Windows Setup" u indir.
-   - Kur (tüm Next'lere bas, default ayarlar yeterli).
-   - Kurulum BİTTİKTEN SONRA bu PowerShell penceresini TAMAMEN KAPAT.
-   - YENİ bir PowerShell penceresi aç (önemli!).
+GitHub Desktop penceresinde (orta mavi ekran):
 
-2. Yeni PowerShell'de şunu yaz:
+**"Add an existing repository from your local drive"** butonuna tıkla.
 
-   cd "C:\Users\ALI SERDAR SERTESER\serteser-branda-stok"
+Sonra klasörü seç:
+C:\Users\ALI SERDAR SERTESER\serteser-branda-stok
 
-3. Sonra şunu çalıştır:
+"Add" de.
 
-   .\push_to_github.ps1
+Bu, mevcut klasörünü (içinde zaten tüm dosyalar: Dockerfile, render.yaml, app.py ile login+PDF+grafik+özet, .gitignore vs.) GitHub Desktop'a ekler.
 
-4. Script sana soracak:
-   GitHub repo URL'sini yapıştır (...):
-   Tam olarak şunu yapıştır ve Enter'a bas:
+Ekledikten sonra:
+- Repo açılacak.
+- Değişiklikleri commit et (veya "Publish branch" / Push butonuna bas).
+- Kod GitHub'a gidecek.
 
-   https://github.com/serdarserteser-lab/serteser-branda-stok.git
+Sol taraftaki PowerShell penceresini kapatabilirsin (o clone başarısız olmuş, Desktop ile düzelteceğiz).
 
-5. Script git init, add, commit, remote add, push yapacak.
-   İlk seferde GitHub login isteyebilir (kullanıcı adı + Personal Access Token ile).
-   Token oluşturmak istersen: GitHub → Settings → Developer settings → Personal access tokens (classic) → repo izni ver.
+Kod GitHub'da göründükten sonra (github.com/serdarserteser-lab/serteser-branda-stok):
 
-6. "✅ Push tamamlandı!" yazısını görürsen başarılı.
+Render'a geç:
+- dashboard.render.com → New + Web Service
+- GitHub repo'nu seç
+- **Disk ekle** (zorunlu):
+  Name: stok-data
+  Mount Path: /app/data
+  Size: 1 GB
+- Deploy et.
 
-7. Şimdi Render'a geç:
-   - https://dashboard.render.com
-   - New + Web Service
-   - GitHub repo'nu seç
-   - **Disk ekle** (zorunlu!):
-     Name: stok-data
-     Mount Path: /app/data
-     Size: 1 GB
-   - Deploy et.
+Link: https://serteser-branda-stok.onrender.com
+Kullanıcı: ismail   Şifre: ismail
 
-Link: https://serteser-branda-stok.onrender.com (veya benzer)
-Kullanıcı: ismail
-Şifre: ismail
+Eğer Desktop "remote already exists" veya sorun çıkarırsa, klasördeki `.\push_to_github.ps1` scriptini çalıştır (Git artık kurulu).
 
-Sorun olursa tam hata mesajını buraya kopyala.
+Sorun olursa ekran at veya hata yaz. 
+
+Hedef: Kod GitHub'da olsun → Render deploy ile kalıcı link.
