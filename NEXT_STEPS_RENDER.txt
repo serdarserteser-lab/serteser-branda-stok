@@ -1,0 +1,34 @@
+=== RENDER.COM'A GEÇİŞ - HEMEN YAP ===
+
+1. GitHub'da boş repo oluştur (tarayıcıda):
+   https://github.com/new
+   - İsim: serteser-branda-stok (önerilen)
+   - Public yap
+
+2. Bu klasörde PowerShell'i aç ve şunu çalıştır:
+
+   .\push_to_github.ps1
+
+   Script sana repo URL'sini soracak. Kendi GitHub repo URL'ni yapıştır.
+
+3. Push bittikten sonra:
+   - https://dashboard.render.com 'a git
+   - New + Web Service
+   - GitHub repo'nu seç
+   - **Disk ekle (zorunlu)**:
+       Name: stok-data
+       Mount Path: /app/data
+       Size: 1 GB
+
+4. Deploy tamamlanınca linkin şöyle olacak:
+   https://serteser-branda-stok.onrender.com
+   (veya senin seçtiğin servis adı)
+
+   Kullanıcı: ismail
+   Şifre: ismail
+
+Not: Free planda uygulama uyuyabilir (15 dk inaktivite). Gerçek zamanlı stok için Starter plan düşün.
+
+Sorun olursa logları kopyala ve buraya yapıştır.
+
+Tüm dosyalar hazır: Dockerfile, render.yaml, persistent disk desteği, SQLite, auth, PDF, grafikler.

@@ -1,0 +1,48 @@
+=== GITHUB + RENDER HIZLI KILAVUZ (Şu anki hatana özel) ===
+
+Hata sebebi: Git yüklü değil. Script "git is not recognized" diyor.
+
+=== ADIM ADIM ÇÖZÜM ===
+
+1. Git'i kur (eğer kurulu değilse):
+   https://git-scm.com/download/win
+   - "64-bit Git for Windows Setup" u indir.
+   - Kur (tüm Next'lere bas, default ayarlar yeterli).
+   - Kurulum BİTTİKTEN SONRA bu PowerShell penceresini TAMAMEN KAPAT.
+   - YENİ bir PowerShell penceresi aç (önemli!).
+
+2. Yeni PowerShell'de şunu yaz:
+
+   cd "C:\Users\ALI SERDAR SERTESER\serteser-branda-stok"
+
+3. Sonra şunu çalıştır:
+
+   .\push_to_github.ps1
+
+4. Script sana soracak:
+   GitHub repo URL'sini yapıştır (...):
+   Tam olarak şunu yapıştır ve Enter'a bas:
+
+   https://github.com/serdarserteser-lab/serteser-branda-stok.git
+
+5. Script git init, add, commit, remote add, push yapacak.
+   İlk seferde GitHub login isteyebilir (kullanıcı adı + Personal Access Token ile).
+   Token oluşturmak istersen: GitHub → Settings → Developer settings → Personal access tokens (classic) → repo izni ver.
+
+6. "✅ Push tamamlandı!" yazısını görürsen başarılı.
+
+7. Şimdi Render'a geç:
+   - https://dashboard.render.com
+   - New + Web Service
+   - GitHub repo'nu seç
+   - **Disk ekle** (zorunlu!):
+     Name: stok-data
+     Mount Path: /app/data
+     Size: 1 GB
+   - Deploy et.
+
+Link: https://serteser-branda-stok.onrender.com (veya benzer)
+Kullanıcı: ismail
+Şifre: ismail
+
+Sorun olursa tam hata mesajını buraya kopyala.

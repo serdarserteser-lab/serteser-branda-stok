@@ -1,0 +1,25 @@
+=== BU FORMU ŞU ŞEKİLDE DOLDUR (Şu anki ekran görüntün için) ===
+
+Dashboard'da tünel "serteser-branda-stok" Healthy görünüyor (güzel!).
+
+Routes: 0 → "+ Add route" butonuna tıkla (veya Public Hostnames > Add a public hostname).
+
+Formda:
+
+Subdomain: serteser
+
+Domain: cfargotunnel.com ile biten olanı seç (dropdown'tan)
+
+Path: /
+
+Service:
+  Type: HTTP   <--- HTTPS değil!
+  URL: localhost:8501   veya http://localhost:8501
+
+Add public hostname / Add route 'a bas.
+
+Sonra listede yeni URL çıkacak. O linki buraya at.
+
+Eski link (hala çalışıyor): https://welding-ids-pennsylvania-regulation.trycloudflare.com
+
+Kullanabilirsin.

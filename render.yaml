@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: serteser-branda-stok
+    env: docker   # Uses the Dockerfile in the repo root
+    plan: free    # Free plan sleeps after inactivity; upgrade to Starter for always-on
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    disk:
+      name: stok-data
+      mountPath: /app/data
+      sizeGB: 1   # Critical: persistent disk for SQLite database (stok_hareketleri.db)
